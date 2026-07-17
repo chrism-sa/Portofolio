@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Charis Maulana Setya Adi | Fullstack Developer & System Analyst
+    </title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- AOS (Animate On Scroll) CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Plus Jakarta Sans", "sans-serif"] },
+            colors: {
+              brand: {
+                50: "#f0f9ff",
+                500: "#0ea5e9",
+                600: "#0284c7",
+                900: "#0c4a6e",
+              },
+              dark: { 800: "#1e293b", 900: "#0f172a" },
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Custom Styles -->
+    <style>
+      .glass-nav {
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+      .glass-modal {
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .transition-transform-opacity {
+        transition:
+          transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+          opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .glow-avatar {
+        box-shadow: 0 0 60px -15px rgba(14, 165, 233, 0.4);
+      }
+      /* Custom Scrollbar untuk Modal agar menyatu dengan Dark Mode */
+      #modal-body::-webkit-scrollbar {
+        width: 6px;
+      }
+      #modal-body::-webkit-scrollbar-track {
+        background: rgba(15, 23, 42, 0.2);
+        border-radius: 8px;
+      }
+      #modal-body::-webkit-scrollbar-thumb {
+        background: rgba(14, 165, 233, 0.4);
+        border-radius: 8px;
+      }
+      #modal-body::-webkit-scrollbar-thumb:hover {
+        background: rgba(14, 165, 233, 0.8);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden relative"
+  >
+    <!-- Navigation (REFACTORED: Ditambahkan Link CV/Resume) -->
+    <nav
+      class="fixed top-0 w-full z-50 glass-nav border-b border-slate-800/80 transition-colors duration-300"
+    >
+      <div
+        class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between"
+      >
+        <a
+          href="#"
+          class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-brand-500 to-teal-400 bg-clip-text text-transparent flex items-center gap-2"
+          aria-label="Beranda Charis.dev"
+        >
+          <span class="w-3 h-3 rounded-full bg-brand-500 animate-ping"></span>
+          Charis.dev
+        </a>
+        <div
+          class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
+        >
+          <a href="#about" class="hover:text-brand-400 transition-colors"
+            >Tentang</a
+          >
+          <a href="#experience" class="hover:text-brand-400 transition-colors"
+            >Pengalaman</a
+          >
+          <a href="#projects" class="hover:text-brand-400 transition-colors"
+            >Proyek</a
+          >
+          <a href="#skills" class="hover:text-brand-400 transition-colors"
+            >Keahlian</a
+          >
+
+          <!-- MENU BARU: LIHAT CV -->
+          <!-- <a
+            href="assets/CV-Charis-Maulana.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-brand-400 hover:text-brand-300 font-semibold flex items-center gap-1.5 py-1 px-3 rounded-lg bg-brand-500/10 border border-brand-500/20 hover:border-brand-500/40 transition-all"
+          >
+            <span>CV / Resume</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a> -->
+
+          <a
+            href="#contact"
+            class="px-5 py-2.5 rounded-full bg-gradient-to-r from-brand-600 to-teal-600 hover:from-brand-500 hover:to-teal-500 text-white font-semibold shadow-lg shadow-brand-500/20 transition-transform hover:scale-105 active:scale-95"
+          >
+            Hubungi Saya
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      class="min-h-screen flex items-center justify-center pt-24 pb-16 px-6 relative overflow-hidden"
+    >
+      <div
+        class="absolute -top-40 -left-40 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl pointer-events-none animate-pulse duration-1000"
+      ></div>
+      <div
+        class="absolute top-1/3 -right-40 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl pointer-events-none animate-pulse duration-700"
+      ></div>
+
+      <div
+        class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center z-10"
+      >
+        <!-- Teks Hero -->
+        <div
+          class="lg:col-span-7 text-center lg:text-left"
+          data-aos="fade-right"
+          data-aos-duration="1000"
+        >
+          <div
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-500/30 bg-brand-500/10 text-brand-400 text-xs font-semibold uppercase tracking-wider mb-8"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"
+            ></span>
+            Available for Professional Opportunities
+          </div>
+          <h1
+            class="text-5xl md:text-6xl xl:text-7xl font-extrabold tracking-tight leading-tight mb-6"
+          >
+            Halo, Saya <br class="hidden lg:block" />
+            <span
+              class="bg-gradient-to-r from-brand-500 via-teal-400 to-emerald-400 bg-clip-text text-transparent"
+              >Charis Maulana</span
+            >
+          </h1>
+
+          <div class="text-xl md:text-3xl font-bold text-slate-300 mb-8 h-10">
+            Saya seorang <span id="typed-text" class="text-brand-400"></span>
+          </div>
+          <p
+            class="text-base md:text-lg text-slate-400 font-normal max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed"
+          >
+            Lulusan S1 Teknik Informatika (IPK 3.76) dengan spesialisasi
+            pengembangan arsitektur sistem berskalabilitas tinggi, integrasi
+            REST API, serta Blackbox Testing & UAT.
+          </p>
+
+          <!-- ACTION BUTTONS (REFACTORED: Ditambahkan Tombol Lihat CV) -->
+          <div
+            class="flex flex-wrap items-center justify-center lg:justify-start gap-4"
+          >
+            <a
+              href="#projects"
+              class="px-7 py-4 rounded-xl bg-gradient-to-r from-brand-600 to-teal-600 hover:from-brand-500 hover:to-teal-500 text-white font-bold shadow-xl shadow-brand-500/25 flex items-center gap-2 transition-transform hover:-translate-y-1"
+            >
+              Lihat Bukti Proyek
+              <i data-lucide="folder-check" class="w-5 h-5"></i>
+            </a>
+
+            <!-- TOMBOL BARU: LIHAT / UNDUH CV -->
+            <a
+              href="assets/CV-Charis-Maulana.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Lihat CV dan Resume Charis Maulana (Buka di tab baru)"
+              class="px-7 py-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-brand-500/50 hover:border-brand-400 text-brand-300 hover:text-white font-bold shadow-lg shadow-brand-500/10 flex items-center gap-2 transition-all hover:-translate-y-1 group"
+            >
+              <span>Lihat CV</span>
+              <i
+                data-lucide="file-text"
+                class="w-5 h-5 text-brand-400 group-hover:scale-110 transition-transform"
+              ></i>
+            </a>
+
+            <a
+              href="#contact"
+              class="px-7 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 font-bold transition-transform hover:-translate-y-1"
+            >
+              Diskusi Proyek
+            </a>
+          </div>
+        </div>
+
+        <!-- Foto Hero -->
+        <div
+          class="lg:col-span-5 flex justify-center"
+          data-aos="fade-left"
+          data-aos-duration="1000"
+        >
+          <div
+            class="relative w-72 md:w-80 lg:w-96 aspect-square rounded-3xl p-2 bg-gradient-to-tr from-brand-500 via-teal-400 to-emerald-400 glow-avatar"
+            data-tilt
+            data-tilt-max="8"
+            data-tilt-speed="400"
+            data-tilt-glare
+            data-tilt-max-glare="0.2"
+          >
+            <div
+              class="w-full h-full rounded-[22px] overflow-hidden bg-slate-900 relative"
+            >
+              <img
+                src="assets/foto-profil.jpg"
+                alt="Charis Maulana Setya Adi - Professional Profile"
+                loading="eager"
+                fetchpriority="high"
+                class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-slate-950/80 backdrop-blur-md border border-slate-800 flex items-center gap-3"
+              >
+                <div class="w-3 h-3 rounded-full bg-emerald-400 shrink-0"></div>
+                <p class="text-xs font-semibold text-slate-300 truncate">
+                  S.Kom | UIN Maulana Malik Ibrahim
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section (REFACTORED: Ditambahkan Tombol Unduh CV Resmi) -->
+    <section
+      id="about"
+      class="py-24 px-6 max-w-6xl mx-auto border-t border-slate-800/80"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Teks Tentang & Foto Wisuda -->
+        <div
+          class="lg:col-span-7 space-y-8"
+          data-aos="fade-right"
+          data-aos-duration="800"
+        >
+          <h2
+            class="text-3xl font-bold tracking-tight text-white flex items-center gap-3"
+          >
+            <i data-lucide="user" class="text-brand-500"></i> Tentang Saya
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+            <!-- Foto Wisuda (Toga) + Tombol CV di bawahnya -->
+            <div
+              class="sm:col-span-5 flex flex-col items-center sm:items-start gap-3"
+            >
+              <div
+                class="w-48 sm:w-full aspect-[4/5] rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 shadow-xl relative group"
+              >
+                <img
+                  src="assets/foto-wisuda.png"
+                  alt="Charis Maulana Setya Adi - Graduation UIN Malang"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent opacity-60"
+                ></div>
+                <span
+                  class="absolute bottom-3 left-3 text-[10px] font-bold tracking-wider uppercase px-2 py-1 rounded bg-brand-500/80 text-white backdrop-blur-sm"
+                >
+                  CumLaude 2025
+                </span>
+              </div>
+
+              <!-- TOMBOL BARU: UNDUH CV RESMI DI AREA TENTANG -->
+              <a
+                href="assets/CV-Charis-Maulana.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-48 sm:w-full py-2.5 px-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-500/50 text-slate-300 hover:text-white text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-sm group"
+              >
+                <span>Unduh Resume (PDF)</span>
+                <i
+                  data-lucide="download"
+                  class="w-3.5 h-3.5 text-teal-400 group-hover:translate-y-0.5 transition-transform"
+                ></i>
+              </a>
+            </div>
+
+            <!-- Deskripsi -->
+            <div class="sm:col-span-7 space-y-4">
+              <p class="text-slate-400 leading-relaxed text-base md:text-lg">
+                Saya adalah lulusan S1 Teknik Informatika dari Universitas Islam
+                Negeri Maulana Malik Ibrahim Malang dengan predikat
+                <strong class="text-brand-400 font-semibold"
+                  >CumLaude (IPK 3.76)</strong
+                >
+                yang diselesaikan tepat waktu dalam 8 semester.
+              </p>
+              <p class="text-slate-400 leading-relaxed text-base md:text-lg">
+                Memiliki rekam jejak profesional di instansi pemerintahan dan
+                perusahaan multinasional seperti
+                <strong class="text-slate-200">Danone Indonesia</strong> dan
+                <strong class="text-slate-200">Diskominfo Kota Malang</strong>.
+                Terbiasa mengelola sistem berskala besar dan berkolaborasi
+                lintas divisi.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vanilla Tilt 3D Cards -->
+        <div
+          class="lg:col-span-5 grid grid-cols-2 gap-4"
+          data-aos="fade-left"
+          data-aos-duration="800"
+        >
+          <div
+            class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 text-center"
+            data-tilt
+            data-tilt-max="10"
+            data-tilt-speed="400"
+            data-tilt-glare
+            data-tilt-max-glare="0.2"
+          >
+            <h3 class="text-4xl font-extrabold text-brand-500 mb-2">3.76</h3>
+            <p
+              class="text-xs font-semibold text-slate-400 uppercase tracking-wider"
+            >
+              IPK CumLaude
+            </p>
+          </div>
+          <div
+            class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 text-center"
+            data-tilt
+            data-tilt-max="10"
+            data-tilt-speed="400"
+            data-tilt-glare
+            data-tilt-max-glare="0.2"
+          >
+            <h3 class="text-4xl font-extrabold text-teal-400 mb-2">5+</h3>
+            <p
+              class="text-xs font-semibold text-slate-400 uppercase tracking-wider"
+            >
+              Aplikasi Dikelola
+            </p>
+          </div>
+          <div
+            class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 text-center"
+            data-tilt
+            data-tilt-max="10"
+            data-tilt-speed="400"
+            data-tilt-glare
+            data-tilt-max-glare="0.2"
+          >
+            <h3 class="text-4xl font-extrabold text-emerald-400 mb-2">99%</h3>
+            <p
+              class="text-xs font-semibold text-slate-400 uppercase tracking-wider"
+            >
+              Bug Resolved
+            </p>
+          </div>
+          <div
+            class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 text-center"
+            data-tilt
+            data-tilt-max="10"
+            data-tilt-speed="400"
+            data-tilt-glare
+            data-tilt-max-glare="0.2"
+          >
+            <h3 class="text-4xl font-extrabold text-cyan-400 mb-2">200+</h3>
+            <p
+              class="text-xs font-semibold text-slate-400 uppercase tracking-wider"
+            >
+              Mahasiswa Dibimbing
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section
+      id="experience"
+      class="py-24 px-6 max-w-6xl mx-auto border-t border-slate-800/80"
+    >
+      <h2
+        class="text-3xl font-bold tracking-tight text-white mb-16 text-center flex items-center justify-center gap-3"
+        data-aos="fade-up"
+      >
+        <i data-lucide="briefcase" class="text-brand-500"></i> Pengalaman Kerja
+        & Pendidikan
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <!-- Work Experience -->
+        <div class="space-y-8" data-aos="fade-up" data-aos-delay="100">
+          <h3
+            class="text-xl font-bold text-teal-400 flex items-center gap-2 border-b border-slate-800 pb-4"
+          >
+            <i data-lucide="building-2" class="w-5 h-5"></i> Riwayat Karier
+          </h3>
+
+          <div class="relative pl-6 border-l-2 border-brand-500/30 space-y-8">
+            <div class="relative group">
+              <div
+                class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-brand-500 border-4 border-slate-950"
+              ></div>
+              <span
+                class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/10 text-brand-400"
+                >Sept 2025 - Maret 2026</span
+              >
+              <h4 class="text-lg font-bold text-white mt-2">
+                Fullstack Developer (Remote)
+              </h4>
+              <p class="text-sm font-semibold text-slate-400">
+                Danone Indonesia
+              </p>
+              <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                Mengembangkan sistem ERP internal secara mandiri, mengoptimalkan
+                alur kerja manajemen perubahan, dan mengelola integrasi Big Data
+                untuk unit bisnis Aqua dan Coman.
+              </p>
+            </div>
+
+            <div class="relative group">
+              <div
+                class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-brand-500 border-4 border-slate-950"
+              ></div>
+              <span
+                class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/10 text-brand-400"
+                >Juli 2025 - Maret 2026</span
+              >
+              <h4 class="text-lg font-bold text-white mt-2">
+                Back End Developer / IT Developer
+              </h4>
+              <p class="text-sm font-semibold text-slate-400">
+                CV Hawari, Malang
+              </p>
+              <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                Mengembangkan dan memelihara 5+ aplikasi bisnis, mengelola
+                logika backend, integrasi MySQL/PostgreSQL, dan mendukung
+                kelancaran operasional perusahaan.
+              </p>
+            </div>
+
+            <div class="relative group">
+              <div
+                class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-brand-500 border-4 border-slate-950"
+              ></div>
+              <span
+                class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/10 text-brand-400"
+                >Juni 2024 - Agustus 2024</span
+              >
+              <h4 class="text-lg font-bold text-white mt-2">
+                QA Engineer (Internship)
+              </h4>
+              <p class="text-sm font-semibold text-slate-400">
+                Diskominfo Kota Malang
+              </p>
+              <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                Melakukan pengujian aplikasi di Departemen Aptika menggunakan
+                metode Blackbox Testing untuk memastikan fungsionalitas dan
+                keamanan layanan pemerintahan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="space-y-8" data-aos="fade-up" data-aos-delay="200">
+          <h3
+            class="text-xl font-bold text-teal-400 flex items-center gap-2 border-b border-slate-800 pb-4"
+          >
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i> Pendidikan &
+            Akademik
+          </h3>
+
+          <div class="relative pl-6 border-l-2 border-teal-500/30 space-y-8">
+            <div class="relative group">
+              <div
+                class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-teal-500 border-4 border-slate-950"
+              ></div>
+              <span
+                class="text-xs font-bold px-3 py-1 rounded-full bg-teal-500/10 text-teal-400"
+                >2021 - 2025</span
+              >
+              <h4 class="text-lg font-bold text-white mt-2">
+                S1 - Teknik Informatika (S.Kom)
+              </h4>
+              <p class="text-sm font-semibold text-slate-400">
+                UIN Maulana Malik Ibrahim Malang
+              </p>
+              <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                Lulus tepat waktu dalam 8 semester dengan IPK 3.76 (CumLaude).
+                Berfokus pada pengembangan solusi perangkat lunak dan keamanan
+                sistem.
+              </p>
+            </div>
+
+            <div class="relative group">
+              <div
+                class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-teal-500 border-4 border-slate-950"
+              ></div>
+              <span
+                class="text-xs font-bold px-3 py-1 rounded-full bg-teal-500/10 text-teal-400"
+                >2023 - 2025</span
+              >
+              <h4 class="text-lg font-bold text-white mt-2">
+                Asisten Dosen (Teaching Assistant)
+              </h4>
+              <p class="text-sm font-semibold text-slate-400">
+                Jurusan Teknik Informatika
+              </p>
+              <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                Membimbing 200+ mahasiswa pada mata kuliah Jaringan Komputer,
+                Sistem Terdistribusi, Pemrograman Website, dan Pemrograman
+                Database.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section
+      id="projects"
+      class="py-24 px-6 max-w-6xl mx-auto border-t border-slate-800/80"
+    >
+      <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+        <h2
+          class="text-3xl font-bold tracking-tight text-white flex items-center justify-center gap-3 mb-4"
+        >
+          <i data-lucide="shield-check" class="text-brand-500"></i> Proyek &
+          Bukti Sistem Internal
+        </h2>
+        <p class="text-slate-400 text-sm md:text-base">
+          Karena sifat protokol keamanan perusahaan
+          <strong class="text-amber-400 font-normal"
+            >(Confidential / Internal Use Only)</strong
+          >, sistem tidak dapat diakses publik secara langsung. Berikut adalah
+          lampiran bukti visual fungsionalitas dan arsitektur sistem yang telah
+          saya bangun.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Project Card 1 -->
+        <div
+          class="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between group"
+          data-aos="zoom-in"
+          data-aos-delay="100"
+          data-tilt
+          data-tilt-max="5"
+          data-tilt-speed="400"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span
+                class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 text-xs font-bold uppercase tracking-wider"
+                >Danone Indonesia</span
+              >
+              <span
+                class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-semibold flex items-center gap-1"
+              >
+                <i data-lucide="lock" class="w-3 h-3"></i> Internal System
+              </span>
+            </div>
+            <h3
+              class="text-2xl font-bold text-white mb-3 group-hover:text-brand-400 transition-colors"
+            >
+              MOCIS 2.0 & MOC.COM (Management of Change Information System)
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Mengembangkan sistem internal secara mandiri untuk unit bisnis
+              Aqua dan Coman (VIT). Sistem ini mendigitalisasi dan
+              mengotomatisasi seluruh alur kerja manajemen perubahan dengan
+              integrasi Big Data yang kompleks.
+            </p>
+
+            <div
+              class="mb-6 p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-center justify-between"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-lg bg-brand-500/20 flex items-center justify-center text-brand-400"
+                >
+                  <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-200">
+                    Bukti Implementasi & UAT
+                  </h4>
+                  <p class="text-xs text-slate-500">
+                    Tangkapan layar modul & dokumentasi
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-action="open-modal"
+                data-project-id="mocis"
+                class="px-4 py-2 rounded-lg bg-brand-500/20 hover:bg-brand-500 text-brand-300 hover:text-white text-xs font-bold transition-colors flex items-center gap-1"
+              >
+                Lihat Bukti <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800/80">
+            <span
+              class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium"
+              >PHP / CodeIgniter</span
+            >
+            <span
+              class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium"
+              >MySQL</span
+            >
+            <span
+              class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium"
+              >REST API</span
+            >
+            <span
+              class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium"
+              >Big Data</span
+            >
+          </div>
+        </div>
+
+        <!-- Project Card 2 -->
+        <div
+          class="p-8 rounded-3xl bg-slate-900/80 border border-slate-800 flex flex-col justify-between group"
+          data-aos="zoom-in"
+          data-aos-delay="200"
+          data-tilt
+          data-tilt-max="5"
+          data-tilt-speed="400"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span
+                class="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs font-bold uppercase tracking-wider"
+                >CV Hawari</span
+              >
+              <span
+                class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-semibold flex items-center gap-1"
+              >
+                <i data-lucide="lock" class="w-3 h-3"></i> 5+ Business Apps
+              </span>
+            </div>
+            <h3
+              class="text-2xl font-bold text-white mb-3 group-hover:text-teal-400 transition-colors"
+            >
+              Ekosistem Aplikasi Bisnis Internal
+            </h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Mengembangkan dan memelihara 5+ aplikasi krusial perusahaan
+              meliputi CMS, Dashboard Management, Attendance System, dan
+              Workforce Monitoring System dengan tingkat penyelesaian bug
+              mencapai 99%.
+            </p>
+
+            <div
+              class="mb-6 p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-center justify-between"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-lg bg-teal-500/20 flex items-center justify-center text-teal-400"
+                >
+                  <i data-lucide="activity" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-200">
+                    Arsitektur & Maintenance Log
+                  </h4>
+                  <p class="text-xs text-slate-500">
+                    Bukti stabilitas & optimasi query
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-action="open-modal"
+                data-project-id="hawari"
+                class="px-4 py-2 rounded-lg bg-teal-500/20 hover:bg-teal-500 text-teal-300 hover:text-white text-xs font-bold transition-colors flex items-center gap-1"
+              >
+                Lihat Bukti <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800/80">
+            <span
+              class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium"
+              >CodeIgniter</span
+            >
+            <span
+              class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium"
+              >Python</span
+            >
+            <span
+              class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium"
+              >PostgreSQL</span
+            >
+            <span
+              class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium"
+              >System Troubleshooting</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section
+      id="skills"
+      class="py-24 px-6 max-w-6xl mx-auto border-t border-slate-800/80"
+    >
+      <h2
+        class="text-3xl font-bold tracking-tight text-white mb-16 text-center flex items-center justify-center gap-3"
+        data-aos="fade-up"
+      >
+        <i data-lucide="cpu" class="text-brand-500"></i> Keahlian & Kompetensi
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div
+          class="p-8 rounded-3xl bg-slate-900/50 border border-slate-800/80 hover:border-brand-500/30 transition-colors"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
+          <div
+            class="w-12 h-12 rounded-2xl bg-brand-500/10 flex items-center justify-center text-brand-400 mb-6"
+          >
+            <i data-lucide="terminal" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-4">
+            Software & Technical
+          </h3>
+          <ul class="space-y-3 text-sm text-slate-300 font-medium">
+            <li class="flex items-center gap-2">
+              <i
+                data-lucide="check-circle-2"
+                class="w-4 h-4 text-brand-500 shrink-0"
+              ></i>
+              PHP, Laravel & CodeIgniter
+            </li>
+            <li class="flex items-center gap-2">
+              <i
+                data-lucide="check-circle-2"
+                class="w-4 h-4 text-brand-500 shrink-0"
+              ></i>
+              Python & JavaScript
+            </li>
+            <li class="flex items-center gap-2">
+              <i
+                data-lucide="check-circle-2"
+                class="w-4 h-4 text-brand-500 shrink-0"
+              ></i>
+              MySQL & PostgreSQL Database
+            </li>
+            <li class="flex items-center gap-2">
+              <i
+                data-lucide="check-circle-2"
+                class="w-4 h-4 text-brand-500 shrink-0"
+              ></i>
+              Blackbox Testing & UAT
+            </li>
+            <li class="flex items-center gap-2">
+              <i
+                data-lucide="check-circle-2"
+                class="w-4 h-4 text-brand-500 shrink-0"
+              ></i>
+              Git & REST API Integration
+            </li>
+          </ul>
+        </div>
+
+        <div
+          class="p-8 rounded-3xl bg-slate-900/50 border border-slate-800/80 hover:border-teal-500/30 transition-colors"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
+          <div
+            class="w-12 h-12 rounded-2xl bg-teal-500/10 flex items-center justify-center text-teal-400 mb-6"
+          >
+            <i data-lucide="message-square" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-4">
+            Analisis & Komunikasi
+          </h3>
+          <ul class="space-y-3 text-sm text-slate-300 font-medium">
+            <li class="flex items-center gap-2">
+              <i
+                data-lucide="check-circle-2"
+                class="w-4 h-4 text-teal-400 shrink-0"
+              ></i>
+              System Analysis & Requirement
+            </li>
+            <li class="flex items-center gap-2">
+              <i
+                data-lucide="check-circle-2"
+                class="w-4 h-4 text-teal-400 shrink-0"
+              ></i>
+              Presentasi Teknis Eksekutif
+            </li>
+            <li class="flex items-center gap-2">
+              <i
+                data-lucide="check-circle-2"
+                class="w-4 h-4 text-teal-400 shrink-0"
+              ></i>
+              Penyusunan Dokumentasi Sistem
+            </li>
+            <li class="flex items-center gap-2">
+              <i
+                data-lucide="check-circle-2"
+                class="w-4 h-4 text-teal-400 shrink-0"
+              ></i>
+              Troubleshooting Hardware/Software
+            </li>
+            <li class="flex items-center gap-2">
+              <i
+                data-lucide="check-circle-2"
+                class="w-4 h-4 text-teal-400 shrink-0"
+              ></i>
+              Quality Assurance & Debugging
+            </li>
+          </ul>
+        </div>
+
+        <div
+          class="p-8 rounded-3xl bg-slate-900/50 border border-slate-800/80 hover:border-emerald-500/30 transition-colors"
+          data-aos="fade-up"
+          data-aos-delay="300"
+        >
+          <div
+            class="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 mb-6"
+          >
+            <i data-lucide="users" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-4">
+            Kerjasama & Kolaborasi
+          </h3>
+          <ul class="space-y-3 text-sm text-slate-300 font-medium">
+            <li class="flex items-center gap-2">
+              <i
+                data-lucide="check-circle-2"
+                class="w-4 h-4 text-emerald-400 shrink-0"
+              ></i>
+              Cross-divisional Collaboration
+            </li>
+            <li class="flex items-center gap-2">
+              <i
+                data-lucide="check-circle-2"
+                class="w-4 h-4 text-emerald-400 shrink-0"
+              ></i>
+              Remote Work Discipline
+            </li>
+            <li class="flex items-center gap-2">
+              <i
+                data-lucide="check-circle-2"
+                class="w-4 h-4 text-emerald-400 shrink-0"
+              ></i>
+              Academic Mentoring (200+ Students)
+            </li>
+            <li class="flex items-center gap-2">
+              <i
+                data-lucide="check-circle-2"
+                class="w-4 h-4 text-emerald-400 shrink-0"
+              ></i>
+              Agile & Project Management
+            </li>
+            <li class="flex items-center gap-2">
+              <i
+                data-lucide="check-circle-2"
+                class="w-4 h-4 text-emerald-400 shrink-0"
+              ></i>
+              Problem Solving Oriented
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section
+      id="contact"
+      class="py-24 px-6 max-w-4xl mx-auto border-t border-slate-800/80 text-center"
+      data-aos="zoom-in"
+    >
+      <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6">
+        Siap Berkolaborasi?
+      </h2>
+      <p class="text-slate-400 text-lg mb-12 max-w-xl mx-auto">
+        Saya terbuka untuk diskusi mengenai pengembangan sistem, manajemen data,
+        atau peluang kerjasama profesional lainnya.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <a
+          href="mailto:charis.maulana.sa@gmail.com"
+          class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-brand-500/50 flex flex-col items-center group transition-transform hover:-translate-y-1"
+        >
+          <i
+            data-lucide="mail"
+            class="w-8 h-8 text-brand-500 mb-3 group-hover:scale-110 transition-transform"
+          ></i>
+          <span
+            class="text-xs text-slate-500 font-semibold uppercase tracking-wider"
+            >Email</span
+          >
+          <span class="text-sm font-bold text-slate-200 mt-1"
+            >charis.maulana.sa@gmail.com</span
+          >
+        </a>
+        <a
+          href="https://wa.me/6281336663071"
+          class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-brand-500/50 flex flex-col items-center group transition-transform hover:-translate-y-1"
+        >
+          <i
+            data-lucide="phone"
+            class="w-8 h-8 text-teal-400 mb-3 group-hover:scale-110 transition-transform"
+          ></i>
+          <span
+            class="text-xs text-slate-500 font-semibold uppercase tracking-wider"
+            >Telepon / WhatsApp</span
+          >
+          <span class="text-sm font-bold text-slate-200 mt-1"
+            >+62 813-3666-3071</span
+          >
+        </a>
+        <div
+          class="p-6 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col items-center"
+        >
+          <i data-lucide="map-pin" class="w-8 h-8 text-emerald-400 mb-3"></i>
+          <span
+            class="text-xs text-slate-500 font-semibold uppercase tracking-wider"
+            >Lokasi</span
+          >
+          <span class="text-sm font-bold text-slate-200 mt-1"
+            >Singosari, Malang, Indonesia</span
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+      class="py-8 text-center border-t border-slate-800/80 text-sm text-slate-500"
+    >
+      <p>
+        &copy; 2026 Charis Maulana Setya Adi. Built with HTML5, Tailwind CSS &
+        AOS. All rights reserved.
+      </p>
+    </footer>
+
+    <!-- ================= MODAL LIGHTBOX (REFACTORED: VIEWPORT SAFE & INTERNAL SCROLL) ================= -->
+    <div
+      id="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 md:p-10 glass-modal opacity-0 transition-transform-opacity overflow-hidden"
+      tabindex="-1"
+    >
+      <!-- REFACTORED: Ditambahkan max-h-[85vh], flex flex-col, dan my-auto agar tidak pernah terpotong layar -->
+      <div
+        id="modal-content"
+        class="bg-slate-900 border border-slate-800 rounded-3xl max-w-2xl w-full p-6 md:p-8 relative shadow-2xl transform scale-95 transition-transform-opacity max-h-[86vh] md:max-h-[88vh] flex flex-col my-auto"
+      >
+        <!-- Tombol Close (Tetap statis di pojok kanan atas bingkai modal) -->
+        <button
+          type="button"
+          data-action="close-modal"
+          aria-label="Tutup modal"
+          class="absolute top-5 right-5 md:top-6 md:right-6 p-2 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors z-20 shrink-0"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <!-- REFACTORED: Ditambahkan overflow-y-auto dan padding kanan agar scrollbar rapi -->
+        <div
+          id="modal-body"
+          class="space-y-6 overflow-y-auto pr-1 sm:pr-2 -mr-1 sm:-mr-2 pt-1 focus:outline-none"
+        >
+          <!-- Konten dinamis dirender dengan aman via JS ModalController -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts Libraries -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"
+      defer
+    ></script>
+
+    <!-- Architecture & Application Logic -->
+    <script>
+      (() => {
+        "use strict";
+
+        // 1. DATA REPOSITORY (Immutable DTO)
+        const PROJECT_REPOSITORY = Object.freeze({
+          mocis: {
+            title: "Bukti Implementasi: MOCIS 2.0 & MOC.COM (Danone Indonesia)",
+            badge: "Management of Change Information System - Confidential",
+            desc: "Sistem Management internal yang dikembangkan secara mandiri menggunakan CodeIgniter dan MySQL untuk mendigitalisasi alur Change Management di Danone Aqua dan VIT.",
+            points: [
+              "Pengembangan Fullstack dari tahap arsitektur hingga produksi.",
+              "Integrasi modul Big Data untuk analisis manajemen perubahan.",
+              "Penyelesaian User Acceptance Testing (UAT) dengan kepuasan 90%+ fitur baru.",
+              "Penyusunan dokumentasi teknis sistem sebagai acuan standar Danone.",
+            ],
+            screenshots: [
+              {
+                src: "assets/bukti-mocis-1.png",
+                alt: "Antarmuka Dashboard Utama MOCIS 2.0 Danone",
+                caption: "Dashboard Utama MOCIS 2.0",
+              },
+              {
+                src: "assets/bukti-mocis-2.png",
+                alt: "Antarmuka Dashboard Utama MOC.COM Danone",
+                caption: "Dashboard Utama MOC.COM",
+              },
+              {
+                src: "assets/bukti-mocis-3.jpg",
+                alt: "Sesi User Acceptance Testing (UAT) MOCIS 2.0",
+                caption: "Persiapan UAT MOCIS 2.0",
+              },
+            ],
+          },
+          hawari: {
+            title: "Bukti Implementasi: Ekosistem 5+ Aplikasi Bisnis",
+            badge: "CV Hawari Malang - Internal Business Suite",
+            desc: "Pemeliharaan dan pengembangan logika backend untuk 5+ aplikasi bisnis krusial mencakup CMS, Dashboard Management, Attendance System, dan Workforce Monitoring.",
+            points: [
+              "Tingkat keberhasilan resolusi bug dan error mencapai 99% pada sistem eksisting.",
+              "Optimasi query database PostgreSQL dan MySQL untuk performa tinggi.",
+              "Implementasi REST API untuk sinkronisasi aplikasi mobile dan web.",
+              "Dukungan troubleshooting perangkat keras dan sistem operasional harian.",
+            ],
+            screenshots: [
+              {
+                src: "assets/bukti-hawari-1.jpg",
+                alt: "Dashboard Management System CV Hawari",
+                caption: "Content Management System (CMS) & Attendance Portal",
+              },
+              {
+                src: "assets/bukti-hawari-2.jpg",
+                alt: "Workforce Monitoring Dashboard",
+                caption: "Modul Pemantauan Kinerja & Sinkronisasi REST API",
+              },
+            ],
+          },
+        });
+
+        // 2. DOM FACTORY & UTILITIES (Separation of Concerns & DRY Principle)
+        class DOMFactory {
+          static escapeHtml(str) {
+            if (!str || typeof str !== "string") return "";
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+          }
+
+          static createBadge(text) {
+            const wrapper = document.createElement("div");
+            wrapper.className =
+              "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold";
+            wrapper.innerHTML = `<i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i> <span>${this.escapeHtml(text)}</span>`;
+            return wrapper;
+          }
+
+          static createPointsList(points) {
+            const container = document.createElement("div");
+            container.className = "space-y-3";
+            container.innerHTML = `<h4 class="text-sm font-bold text-slate-200 flex items-center gap-2"><i data-lucide="check-square" class="w-4 h-4 text-brand-500"></i> Poin Kontribusi & Bukti Kinerja:</h4>`;
+
+            const ulEl = document.createElement("ul");
+            ulEl.className = "space-y-2 text-sm text-slate-300";
+
+            points.forEach((pt) => {
+              if (!pt) return;
+              const liEl = document.createElement("li");
+              liEl.className = "flex items-start gap-2";
+              liEl.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i> <span>${this.escapeHtml(pt)}</span>`;
+              ulEl.appendChild(liEl);
+            });
+
+            container.appendChild(ulEl);
+            return container;
+          }
+
+          // REFACTORED: Mengubah Gambar menjadi Daftar Tombol Lampiran (On-Demand View)
+          static createScreenshotCard(imgData) {
+            const imageSrc = imgData.src || "";
+            const imageAlt = imgData.alt || "Bukti Implementasi Proyek";
+            const imageCaption = imgData.caption || "Dokumentasi Sistem";
+
+            // Pembungkus utama berupa tag Anchor (<a>) interaktif
+            const linkEl = document.createElement("a");
+            linkEl.href = imageSrc;
+            linkEl.target = "_blank";
+            linkEl.rel = "noopener noreferrer"; // Keamanan wajib untuk target="_blank"
+            linkEl.setAttribute(
+              "aria-label",
+              `Buka lampiran bukti: ${imageAlt} di tab baru`,
+            );
+
+            // Styling baris lampiran yang elegan, gelap, dan interaktif saat di-hover
+            linkEl.className =
+              "group flex items-center justify-between p-3.5 rounded-xl bg-slate-950/80 hover:bg-slate-900 border border-slate-800/80 hover:border-brand-500/50 transition-all duration-200 shadow-sm";
+
+            linkEl.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0 pr-4">
+            <!-- Ikon Lampiran -->
+            <div class="w-10 h-10 rounded-lg bg-brand-500/10 group-hover:bg-brand-500/20 border border-brand-500/20 flex items-center justify-center text-brand-400 shrink-0 transition-colors">
+              <i data-lucide="file-image" class="w-5 h-5"></i>
+            </div>
+            
+            <!-- Teks Keterangan Foto -->
+            <div class="min-w-0">
+              <h5 class="text-xs font-bold text-slate-200 group-hover:text-brand-300 truncate transition-colors">
+                ${this.escapeHtml(imageCaption)}
+              </h5>
+              <p class="text-[11px] text-slate-400 truncate mt-0.5">
+                ${this.escapeHtml(imageAlt)}
+              </p>
+            </div>
+          </div>
+
+          <!-- Tombol Action di Kanan -->
+          <div class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-500/10 group-hover:bg-brand-500 text-brand-300 group-hover:text-white text-[11px] font-bold border border-brand-500/20 group-hover:border-brand-500 transition-all shadow-sm">
+            <span>Buka Foto</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"></i>
+          </div>
+        `;
+
+            return linkEl;
+          }
+        }
+
+        // 3. MODAL CONTROLLER (Service Layer)
+        class ModalController {
+          constructor(modalId, contentId, bodyId) {
+            this.modal = document.getElementById(modalId);
+            this.content = document.getElementById(contentId);
+            this.body = document.getElementById(bodyId);
+            this.isOpen = false;
+
+            this.handleKeyDown = this.handleKeyDown.bind(this);
+            this.handleBackdropClick = this.handleBackdropClick.bind(this);
+          }
+
+          open(projectId) {
+            const data = PROJECT_REPOSITORY[projectId];
+            if (!data || !this.modal) {
+              console.warn(
+                `[ModalController]: Proyek dengan ID "${projectId}" tidak ditemukan.`,
+              );
+              return;
+            }
+
+            this.render(data);
+
+            this.modal.classList.remove("hidden");
+            this.modal.classList.add("flex");
+            void this.modal.offsetWidth; // Force Reflow untuk transisi CSS
+            this.modal.classList.remove("opacity-0");
+            this.content.classList.remove("scale-95");
+
+            document.body.style.overflow = "hidden";
+            document.addEventListener("keydown", this.handleKeyDown);
+            this.modal.addEventListener("click", this.handleBackdropClick);
+
+            this.isOpen = true;
+            this.modal.focus();
+
+            if (window.lucide) {
+              window.lucide.createIcons({ root: this.modal });
+            }
+          }
+
+          close() {
+            if (!this.isOpen || !this.modal) return;
+
+            this.modal.classList.add("opacity-0");
+            this.content.classList.add("scale-95");
+
+            setTimeout(() => {
+              this.modal.classList.remove("flex");
+              this.modal.classList.add("hidden");
+              document.body.style.overflow = "";
+              this.body.replaceChildren(); // GC Cleanup: Mengosongkan memori DOM setelah animasi selesai
+            }, 300);
+
+            document.removeEventListener("keydown", this.handleKeyDown);
+            this.modal.removeEventListener("click", this.handleBackdropClick);
+            this.isOpen = false;
+          }
+
+          render(data) {
+            this.body.replaceChildren();
+            const fragment = document.createDocumentFragment();
+
+            // 1. Badge & Title
+            fragment.appendChild(DOMFactory.createBadge(data.badge));
+
+            const titleEl = document.createElement("h3");
+            titleEl.id = "modal-title";
+            titleEl.className = "text-2xl font-bold text-white mt-3";
+            titleEl.textContent = data.title;
+            fragment.appendChild(titleEl);
+
+            // 2. Description
+            const descEl = document.createElement("p");
+            descEl.className =
+              "text-slate-400 text-sm leading-relaxed border-b border-slate-800 pb-4 mt-2";
+            descEl.textContent = data.desc;
+            fragment.appendChild(descEl);
+
+            // 3. Points
+            if (Array.isArray(data.points) && data.points.length > 0) {
+              const pointsEl = DOMFactory.createPointsList(data.points);
+              pointsEl.className += " mt-4";
+              fragment.appendChild(pointsEl);
+            }
+
+            // 4. SCREENSHOTS LIST (REFACTORED: Vertical Stack Daftar Dokumen)
+            if (
+              Array.isArray(data.screenshots) &&
+              data.screenshots.length > 0
+            ) {
+              const galleryContainer = document.createElement("div");
+              galleryContainer.className =
+                "space-y-2.5 pt-4 mt-5 border-t border-slate-800/80";
+
+              galleryContainer.innerHTML = `
+            <h4 class="text-sm font-bold text-slate-200 flex items-center gap-2 mb-3">
+              <i data-lucide="folder-open" class="w-4 h-4 text-teal-400"></i> 
+              Lampiran Bukti Tangkapan Layar (Klik untuk melihat):
+            </h4>
+          `;
+
+              // Menggunakan Vertical Stack (1 Kolom) agar daftar tautan terlihat rapi
+              const listEl = document.createElement("div");
+              listEl.className = "flex flex-col gap-2.5";
+
+              data.screenshots.forEach((imgData) => {
+                if (!imgData || typeof imgData !== "object") return;
+                listEl.appendChild(DOMFactory.createScreenshotCard(imgData));
+              });
+
+              galleryContainer.appendChild(listEl);
+              fragment.appendChild(galleryContainer);
+            }
+
+            // 5. Footer Disclaimer
+            const footerEl = document.createElement("div");
+            footerEl.className =
+              "pt-4 mt-6 border-t border-slate-800 flex items-center justify-between text-xs text-slate-500";
+            footerEl.innerHTML = `<span>*Tangkapan layar sensitif dilindungi protokol keamanan NDAs.</span><span class="font-semibold text-slate-400">Verified by HR & Stakeholders</span>`;
+            fragment.appendChild(footerEl);
+
+            this.body.appendChild(fragment);
+          }
+
+          handleKeyDown(event) {
+            if (event.key === "Escape") this.close();
+          }
+
+          handleBackdropClick(event) {
+            if (event.target === this.modal) this.close();
+          }
+        }
+
+        // 4. APPLICATION BOOTSTRAPPER
+        class App {
+          static init() {
+            const modalController = new ModalController(
+              "project-modal",
+              "modal-content",
+              "modal-body",
+            );
+
+            // Event Delegation
+            document.addEventListener("click", (event) => {
+              const openBtn = event.target.closest(
+                '[data-action="open-modal"]',
+              );
+              if (openBtn) {
+                const projectId = openBtn.getAttribute("data-project-id");
+                modalController.open(projectId);
+                return;
+              }
+
+              const closeBtn = event.target.closest(
+                '[data-action="close-modal"]',
+              );
+              if (closeBtn) {
+                modalController.close();
+              }
+            });
+
+            // Initialize 3rd Party Libraries Safely
+            if (window.lucide) window.lucide.createIcons();
+
+            if (window.AOS) {
+              window.AOS.init({
+                once: true,
+                offset: 80,
+                duration: 800,
+                easing: "ease-out-cubic",
+              });
+            }
+
+            if (window.Typed) {
+              new window.Typed("#typed-text", {
+                strings: [
+                  "Fullstack Developer.",
+                  "System Analyst.",
+                  "Backend Specialist.",
+                  "QA & UAT Engineer.",
+                ],
+                typeSpeed: 50,
+                backSpeed: 30,
+                backDelay: 2000,
+                loop: true,
+              });
+            }
+          }
+        }
+
+        // Execution entry point
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", App.init);
+        } else {
+          App.init();
+        }
+      })();
+    </script>
+  </body>
+</html>
